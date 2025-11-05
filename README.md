@@ -1,16 +1,92 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# ✅ Task Manager Frontend (React + Vite)
 
-Currently, two official plugins are available:
+This is a simple frontend built using **React + Vite** to test the AWS-deployed Task Manager backend.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+You can use this UI to:
+✔ Get all tasks  
+✔ Add a new task  
+✔ Delete a task  
 
-## React Compiler
+No need to run backend locally — it connects directly to your AWS server.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## ✅ Live Backend API Used
+```
+http://16.16.206.12:3000
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### ✅ Required Token (Automatically included inside App.jsx)
+All API requests include this JWT token:
+```
+Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoicHJha2FzaC1kZW1vIiwicm9sZSI6InRlc3RlciIsImlhdCI6MTc2MjM2ODAwNCwiZXhwIjoxNzY0OTYwMDA0fQ.rvm3NLts-OyGdJhCYZ1Bi0jbAXD0x1wQrAP2BSl_cSg
+```
+
+---
+
+## ✅ How to Run
+
+### 1️⃣ Clone this project
+```bash
+git clone https://github.com/PRM710/frontend_sample_for_todo.git
+cd frontend_sample_for_todo
+```
+
+### 2️⃣ Install dependencies
+```bash
+npm install
+```
+
+### 3️⃣ Start app
+```bash
+npm run dev
+```
+
+✅ Now open the URL shown in terminal (usually http://localhost:5173)
+
+---
+
+## ✅ Features
+✔ Fetch tasks from AWS  
+✔ Add a new task  
+✔ Delete tasks  
+✔ Auto refresh after actions  
+✔ Clean UI
+
+---
+
+## ✅ Tech Stack
+- React + Vite
+- Axios
+- CSS Flexbox
+
+---
+
+## ✅ Project Structure
+```
+frontend_sample_for_todo/
+ ├─ src/
+ │   ├─ App.jsx
+ │   ├─ App.css
+ │   ├─ main.jsx
+ ├─ index.html
+ ├─ package.json
+ ├─ vite.config.js
+```
+
+---
+
+## ✅ API Endpoints Used
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| GET | /tasks | Get all tasks |
+| POST | /tasks | Add task |
+| GET | /tasks/:id | Get task by ID |
+| DELETE | /tasks/:id | Remove task |
+
+---
+
+✅ The frontend is ready.  
+✅ No backend setup needed locally.  
+✅ Connects directly to AWS and uses JWT automatically.
