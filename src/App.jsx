@@ -3,7 +3,8 @@ import axios from "axios";
 import "./App.css";
 
 function App() {
-  const API = "http://16.16.206.12:3000/tasks";
+  // Use relative API path (Vercel proxy will rewrite it)
+  const API = "/api/tasks";
   const TOKEN =
     "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoicHJha2FzaC1kZW1vIiwicm9sZSI6InRlc3RlciIsImlhdCI6MTc2MjM2ODAwNCwiZXhwIjoxNzY0OTYwMDA0fQ.rvm3NLts-OyGdJhCYZ1Bi0jbAXD0x1wQrAP2BSl_cSg";
 
@@ -31,12 +32,7 @@ function App() {
     if (!title.trim()) return;
 
     try {
-      await axios.post(
-        API,
-        { title, description },
-        axiosConfig
-      );
-
+      await axios.post(API, { title, description }, axiosConfig);
       setTitle("");
       setDescription("");
       fetchTasks();
